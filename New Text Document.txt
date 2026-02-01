@@ -1,0 +1,39 @@
+JanSetu leverages voice AI and RPA to proxy bureaucracy, with research-backed architecture for dialect-heavy STT, NLP schema mapping, and form automation—perfect for your Bharat Hackathon public systems track. This expands your prior detailed project requests with 8+ papers for prototype depth. [indianexpress](https://indianexpress.com/article/technology/artificial-intelligence/voice-first-ai-platform-will-make-digital-governance-accessible-to-all-wadhwani-foundations-prakash-kumar-10320791/)
+
+## Problem Validation
+India's digital divide persists: 500M+ rural users shun portals due to literacy/form fears, despite 80% smartphone penetration. Voice-first resolves this; Wadhwani's UCEP platform shows 10x engagement in local languages for schemes/grievances. Tamil Nadu's chatbot handles 50 services, but lacks full form-filling proxy. [opensourceforu](https://www.opensourceforu.com/2025/10/wadhwani-foundation-launches-voice-first-ai-platform-to-democratise-digital-governance/)
+
+## Architecture Breakdown
+**Layer 1: Voice Interface** – WhatsApp API receives notes asynchronously. [anantya](https://anantya.ai/blog/whatsapp-business-api-for-government-service)
+**Layer 2: STT** – Bhashini/Whisper transcribes dialects (WER <15% post-fine-tune). [arxiv](https://arxiv.org/html/2412.19785v1)
+**Layer 3: Intent/Schema Mapping** – LLM/RAG extracts entities ("crop damage" → "Flood Category B"), using BERT embeddings for semantic alignment. [tijer](https://tijer.org/tijer/papers/TIJER2508066.pdf)
+**Layer 4: RPA Execution** – Selenium/Puppeteer fills portals; handles dynamics via visual selectors. [wireilla](https://wireilla.com/papers/ijmnct/V13N6/13623ijmnct01.pdf)
+**Layer 5: Feedback Loop** – TTS confirmation; track submissions. [ijarsct.co](https://ijarsct.co.in/Paper24981.pdf)
+
+| Component | Key Tech | Research Backing |
+|-----------|----------|------------------|
+| STT | Whisper + Bhashini prompts | Prompt-tuning cuts WER 20% in Indic langs [arxiv](https://arxiv.org/html/2412.19785v1); Voxify Indic fine-tune [ijirt](https://ijirt.org/publishedpaper/IJIRT173329_PAPER.pdf) |
+| NLP Mapping | Sentence-BERT + GPT | Semantic embeddings for schema alignment [tijer](https://tijer.org/tijer/papers/TIJER2508066.pdf); DialectBench varieties [arxiv](https://arxiv.org/html/2403.11009v2) |
+| RPA | Selenium in RPA | End-to-end automation versatility [wireilla](https://wireilla.com/papers/ijmnct/V13N6/13623ijmnct01.pdf); Rule-based UI mimicry [ijarsct.co](https://ijarsct.co.in/Paper5739.pdf) |
+| Chatbot | WhatsApp + RAG | Multilingual scheme assistance [ijarsct.co](https://ijarsct.co.in/Paper24981.pdf); Voice gov engagement [opensourceforu](https://www.opensourceforu.com/2025/10/wadhwani-foundation-launches-voice-first-ai-platform-to-democratise-digital-governance/) |
+
+## Key Research Papers
+- **STT/Dialects**: "Enhancing Whisper's Accuracy for Indian Languages" (arXiv:2412.19785) – Prompt-tuning + custom tokenizer reduces WER/inference by 15-25% across Indo-Aryan/Dravidian. Fine-tune for slang like "washed out field." [arxiv](https://arxiv.org/html/2412.19785v1)
+- **Schema Mapping**: "AI-Based Schema Mapping Using NLP" (TIJER) – BERT/GPT zero-shot aligns colloquial to bureaucratic terms via embeddings. [tijer](https://tijer.org/tijer/papers/TIJER2508066.pdf)
+- **RPA Automation**: "Selenium and RPA for Unparalleled Automation" (IJMNCT) – Integrates web/desktop for govt-like processes, cutting manual work 80%. [wireilla](https://wireilla.com/papers/ijmnct/V13N6/13623ijmnct01.pdf)
+- **Voice Gov Services**: "Chatbot Based Scheme Assistance" (IJARSCT) – Multilingual RAG for eligibility/forms; Tamil Nadu case. [ijarsct.co](https://ijarsct.co.in/Paper24981.pdf)
+- **Benchmark**: "DialectBench" (arXiv:2403.11009) – NLP evals for low-resource dialects; cluster Hindi/Tamil variants. [arxiv](https://arxiv.org/html/2403.11009v2)
+- **Platform**: Wadhwani UCEP (voice-first gov AI) – RAG on schemes scales to millions. [opensourceforu](https://www.opensourceforu.com/2025/10/wadhwani-foundation-launches-voice-first-ai-platform-to-democratise-digital-governance/)
+
+## Implementation Roadmap
+1. Setup WhatsApp sandbox + webhook (Twilio, 2h). [twilio](https://www.twilio.com/en-us/messaging/channels/whatsapp)
+2. STT pipeline: Whisper API → Bhashini fallback (fine-tune via Indic datasets). [arxiv](https://arxiv.org/html/2412.19785v1)
+3. RAG Mapper: Supabase vector store of 100+ scheme schemas (your stack); prompt: "Map [transcript] to [form JSON]".
+4. RPA Bot: Puppeteer for e.g., PM-KISAN portal; add CAPTCHA solver. [fillaform](https://fillaform.ai/blog/automating-form-filling-with-rpa-selenium-puppeteer-playwright-and-fill-a-form-ai)
+5. Deploy Streamlit dashboard for demo/debug (12-16h total).
+Test on real forms like crop claims; measure accuracy >85%. [ijarsct.co](https://ijarsct.co.in/Paper24981.pdf)
+
+## Risks & Enhancements
+Portals' anti-bot (CAPTCHAs) fail 30% runs—use OCR APIs. Enhance with agentic loops for errors (retry/query user). Hackathon pitch: "Voice proxy wins Bharat track; backed by 6 papers, demos live claim." [azapi](https://azapi.ai/blog/image-captcha-verification-api/)
+
+t

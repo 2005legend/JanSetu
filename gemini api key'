@@ -1,0 +1,34 @@
+gemini api key : AIzaSyCHLQ9IXcYqZMwzt3Jw4HcgWfcqixSe56k
+
+
+
+Why this is a smart move for the Hackathon:
+Speed: You replace two complex layers (Layer 2: Bhashini & Layer 3: Intent/LLM) with just one layer.
+
+No File Conversions: Gemini 1.5 can often digest audio files directly without needing complex ffmpeg conversions if you use the right client libraries.
+
+Multimodal Power: You can send the audio and a prompt like "Extract the name, aadhaar, and scheme from this audio" in one go.
+
+How to do it (The Shortcut Architecture):
+Instead of: Audio -> Bhashini (Text) -> CrewAI (Intent) -> JSON
+
+Do this: Audio + Prompt -> Gemini 1.5 Flash -> JSON
+
+The Code Concept:
+
+Python
+# You just need this logic
+model = genai.GenerativeModel('gemini-1.5-flash')
+audio_file = genai.upload_file("path/to/voice_note.ogg")
+
+prompt = """
+Listen to this audio. The user is a rural Indian farmer.
+Extract the following in JSON format:
+1. Name
+2. Aadhaar Number
+3. Problem (e.g., 'Crop Flood')
+4. Suggested Scheme (e.g., 'PM-KISAN')
+"""
+
+response = model.generate_content([prompt, audio_file])
+print(response.text) # You get your JSON instantly

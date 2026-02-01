@@ -1,0 +1,22 @@
+ere are the exact two commands to run in your terminal on Laptop B (Backend Laptop):
+
+1. Authorize Ngrok (Run this once)
+Paste this command to save your credential:
+
+Bash
+ngrok config add-authtoken 38zZK9UXrOpHrsSMMbzSynRzuju_89MNkb4Wqv3Vf2yPzq71e
+2. Start the Tunnel (Run this every time)
+Since your FastAPI app runs on port 8000, use this command instead of http 80:
+
+Bash
+ngrok http 8000 --domain=squiggly-sheryl-prepoetical.ngrok-free.dev
+(Note: I added your specific static domain so the URL doesn't change every time you restart!)
+
+What to do next:
+Check the output: You should see "Forwarding ... https://squiggly-sheryl-prepoetical.ngrok-free.dev -> http://localhost:8000".
+
+Update your Bot Code (Laptop A): Go to your bot.py and update the URL variable:
+
+Python
+# UPDATE THIS LINE
+BACKEND_URL = "https://squiggly-sheryl-prepoetical.ngrok-free.dev/process-voice/"

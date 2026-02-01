@@ -1,0 +1,105 @@
+# JanSetu Docker Compose Configuration
+# Complete deployment setup with all services
+
+version: '3.8'
+
+services:
+  # Main JanSetu Application
+  jansetu:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jansetu-app
+    ports:
+      - "8000:8000"
+    environment:
+      # Database
+      - DATABASE_URL=sqlite:///./jansetu.db
+      
+      # Application Settings
+      - DEBUG=false
+      - LOG_LEVEL=INFO
+      
+      # RPA Settings
+      - SELENIUM_HEADLESS=true
+      - CAPTCHA_SOLVER_TIMEOUT=30
+      
+      # File Storage
+      - AUDIO_STORAGE_PATH=./storage/audio
+      - TEMP_STORAGE_PATH=./storage/temp
+      
+      # API Keys (set these in .env file)
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - TELEGRAM_WEBHOOK_URL=${TELEGRAM_WEBHOOK_URL:-http://localhost:8000/webhook}
+    volumes:
+      # Persistent storage for database and files
+      - jansetu_data:/app/storage
+      - jansetu_db:/app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - jansetu-network
+
+  # Optional: Redis for caching (uncomment if needed)
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: jansetu-redis
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis_data:/data
+  #   restart: unless-stopped
+  #   networks:
+  #     - jansetu-network
+
+  # Optional: PostgreSQL database (uncomment to use instead of SQLite)
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: jansetu-postgres
+  #   environment:
+  #     - POSTGRES_DB=jansetu
+  #     - POSTGRES_USER=jansetu
+  #     - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-jansetu123}
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+  #   restart: unless-stopped
+  #   networks:
+  #     - jansetu-network
+
+  # Optional: Nginx reverse proxy (uncomment for production)
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: jansetu-nginx
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/nginx.conf:ro
+  #     - ./ssl:/etc/nginx/ssl:ro
+  #   depends_on:
+  #     - jansetu
+  #   restart: unless-stopped
+  #   networks:
+  #     - jansetu-network
+
+volumes:
+  jansetu_data:
+    driver: local
+  jansetu_db:
+    driver: local
+  # redis_data:
+  #   driver: local
+  # postgres_data:
+  #   driver: local
+
+networks:
+  jansetu-network:
+    driver: bridge
